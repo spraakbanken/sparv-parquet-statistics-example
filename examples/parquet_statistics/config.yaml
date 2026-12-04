@@ -1,17 +1,26 @@
 metadata:
   short_description:
-    swe: Exempel corpus från parquet med statistik
+    swe: Exempelkorpus från parquet med statistik
   language: swe
   id: parquet-statistics
+
+segment:
+  token_cache: true
 
 import:
   importer: sbx_parquet_import:parse
 
 export:
   default:
-    - xml_export:pretty
     - sbx_corpus_statistics:stat_highlights
   annotations:
-    - document
     - text
     - <token>
+  source_annotations:
+    - ...
+    - not document
+    - not text:metadata
+    - not text:radio
+    - not text:ref_id
+    - not text:stage_id
+    - not text:previous_stage_id
